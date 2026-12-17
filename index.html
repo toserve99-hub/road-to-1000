@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road to 1,000</title>
+<meta name="description" content="Live fan countdown to Cristiano Ronaldo's 1,000th career goal: the net, the next match and the projected date.">
+<meta property="og:title" content="Ronaldo's road to 1,000 goals"><meta property="og:description" content="Every goal in one net. How many are left?"><meta property="og:type" content="website"><meta name="theme-color" content="#b5122b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b5122b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffdf1b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;800&family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#b5122b,#5a0917);--net:light-dark(#7f0a1c,#38050e);--grass:light-dark(#0d6b3f,#07391f);--bg:light-dark(#fff,#17070a);--ink:light-dark(#2a0509,#fbeef0);--soft:light-dark(#f6e6e8,#2f0f15);--bar:light-dark(#b5122b,#e2445c);--y:#ffdf1b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:"Saira Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,48px)}h3{font-size:26px}p{margin:0;max-width:65ch}
+.b{padding:clamp(28px,4vw,56px) max(5vw,16px)}.b>*{max-width:1240px;margin-inline:auto}
+button,input{font:inherit;font-size:16px;min-height:44px;border-radius:6px}
+button{border:2px solid currentColor;background:none;color:inherit;padding:6px 16px;font-weight:600;cursor:pointer}
+button.go{background:var(--y);border-color:var(--y);color:#2a0509}
+input{width:100%;border:2px solid color-mix(in srgb,currentColor 45%,transparent);background:var(--bg);color:var(--ink);padding:6px 10px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--y)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}a{color:inherit}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#hero{background:var(--red);color:#fff;padding-bottom:0}
+#hero h1{font-size:clamp(32px,4.5vw,44px);margin-bottom:12px}
+.top{display:grid;gap:12px 40px;align-items:end}
+.count{display:flex;align-items:end;gap:16px}
+#left{font-size:clamp(150px,30vw,300px);line-height:.78;letter-spacing:-.02em}
+.count p{font-size:20px;line-height:1.3;font-weight:500}.count b{display:block;font-size:26px}
+.next{margin:22px 0}.clock{display:flex;gap:18px;font-size:44px;margin-top:4px;font-variant-numeric:tabular-nums}
+.clock span{display:grid}.clock small{font:500 14px Saira,sans-serif}
+#goal{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+#goal circle{transition:opacity .2s}#goal .new{animation:in .7s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes in{0%{transform:scale(7);opacity:0}70%{transform:scale(.7)}}
+#pitch{background:var(--grass);color:#fff;padding-block:18px 26px}
+.pick{display:grid;gap:4px 32px}.pick output{font-size:18px;font-weight:500;min-height:54px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 4px}.chips button{flex:none;padding:4px 14px}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.count{display:block}.count p{margin-top:26px}.pick{grid-template-columns:1fr 1fr}}
+</style>
+<header id="hero" class="b"><div class="top">
+<div><h1>Ronaldo’s road to 1,000 goals</h1>
+<div class="count"><div id="left" class="n">9</div><p><b id="word">goals to go</b><span id="sofar">991 scored for club and country</span><small id="chk" style="display:block;font-size:14px"></small></p></div>
+<div class="next" id="next"></div>
+</div>
+<svg id="goal" viewBox="0 0 420 266" role="img" aria-label="A goal net holding one ball for each of 1,000 goals. The goals still to come are yellow rings in the top right corner."></svg>
+</div></header>
+<section id="pitch" class="b"><div class="pick">
+<div><label for="num">Slide through every goal, or touch the net</label><input type="range" id="num" min="1" max="1000" value="991"></div>
+<output id="info" for="num">Each ball is one goal. The yellow rings in the top corner are the ones still missing.</output>
+</div><div class="chips" id="chips"></div></section>
+
+<style>
+.two{display:grid;gap:36px 56px}.big{font-size:clamp(44px,8vw,84px);margin:10px 0 4px}
+#when label{font-weight:600}#when .chips{margin-inline:-4px}.row{display:flex;gap:10px;margin-top:8px}.row input{flex:1}
+#pace{accent-color:var(--bar)}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+</style>
+<section class="b" id="when"><div class="two">
+<div><h2>When will it happen?</h2><div class="n big" id="eta"></div><p id="etatext"></p>
+<label for="pace" style="display:block;margin-top:18px">Scoring pace: <span id="pv"></span> goals a month</label>
+<input type="range" id="pace" min="1" max="8" step="0.1" value="2.9"><div class="chips" id="presets"></div></div>
+<div><h2>Your prediction</h2><div class="n big" id="mine">Pick a day</div><p id="minetext">Choose the date you think goal 1,000 goes in. It stays in this browser.</p>
+<form id="gf" style="margin-top:18px"><label for="guess">Date of goal 1,000</label><div class="row"><input type="date" id="guess" required><button class="go">Save</button></div></form></div>
+</div></section>
+
+<style>
+#fix{background:var(--soft)}#fix ul{list-style:none;padding:0;margin:14px 0 0}
+#fix li{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+#fix li .n{font-size:28px;white-space:nowrap}#fix li small{display:block;font-size:14px}
+</style>
+<section class="b" id="fix"><div class="two">
+<div><h2>Next chances</h2><ul id="fl"></ul></div>
+<div><h2>Latest goals</h2><ul id="gl"></ul></div></div></section>
+
+<style>
+.yrs{display:flex;align-items:end;gap:3px;height:230px;margin-top:24px}
+.yrs div{flex:1;display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center;font-size:13px}
+.yrs i{display:block;background:var(--bar);border-radius:3px 3px 0 0}.yrs .now i{background:var(--y);box-shadow:inset 0 0 0 2px var(--bar)}
+.yrs b{font-weight:600}.yl{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
+.tm{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:10px 14px;align-items:center;margin-top:20px}
+.tm div{display:flex;align-items:center;gap:10px}.tm i{display:block;height:28px;background:var(--bar);border-radius:0 4px 4px 0;flex:none}.tm .n{font-size:28px}
+@media(max-width:640px){.yrs b{display:none}.yrs .k b{display:block}}
+</style>
+<section class="b"><h2>His goals, year by year</h2><p style="margin-top:8px;margin-left:auto">His best year was 2013, with 69 goals.</p><div class="yrs" id="yrs"></div><div class="yl"><span>2002</span><span id="ylast"></span></div>
+<h2 style="margin-top:48px">Real Madrid got the most of them</h2><div class="tm" id="tm"></div></section>
+
+<footer class="b" style="background:var(--red);color:#fff"><p>An unofficial fan page, not connected to Cristiano Ronaldo or any club. Official senior goals only, starting from 991 on 16 December 2026. Counts differ slightly between outlets: some had 990 that day.</p>
+<p style="margin-top:10px">Figures: <a href="https://ronaldorecords.com/">ronaldorecords.com</a>, <a href="https://www.cr7counter.com/">cr7counter.com</a>, <a href="https://bolavip.com/en/soccer/cristiano-ronaldos-remaining-2026-schedule-as-he-chases-1000-goals">Bolavip</a>. The 2003 total is worked out from the career total.</p></footer>
+
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),NS='http://www.w3.org/2000/svg';
+const BASE=991,L='Saudi Pro League';
+const YEARS={2002:5,2003:1,2004:13,2005:15,2006:25,2007:34,2008:35,2009:30,2010:48,2011:60,2012:63,2013:69,2014:61,2015:57,2016:55,2017:53,2018:49,2019:39,2020:44,2021:47,2022:16,2023:54,2024:43,2025:41,2026:34};
+const TEAMS=[['Real Madrid',450],['Portugal',146],['Manchester United',145],['Al Nassr',144],['Juventus',101],['Sporting CP',5]];
+const KNOWN={100:['2008-01-27','Tottenham','FA Cup'],200:['2010-12-04','Valencia','La Liga'],300:['2012-05-05','Granada','La Liga'],400:['2014-01-06','Celta Vigo','La Liga'],500:['2015-09-30','Malmö','Champions League'],600:['2017-06-03','Juventus','Champions League final'],700:['2019-10-14','Ukraine','Euro qualifying'],800:['2021-12-02','Arsenal','Premier League'],900:['2024-09-05','Croatia','Nations League'],
+983:['2026-10-29','Al Kholood',L],984:['2026-10-29','Al Kholood',L],985:['2026-10-29','Al Kholood',L],986:['2026-11-20','Al Ahli',L],987:['2026-11-24','Al Sadd','AFC Champions League Elite'],988:['2026-12-04','Al Qadsiah',L],989:['2026-12-12','Al Shabab',L],990:['2026-12-16','Al Fayha',L],991:['2026-12-16','Al Fayha',L]};
+let extra=[],fixtures=[],sel=null,shown=BASE,guess='';
+const D=s=>new Date(s.length===10?s+'T12:00':s),f=(d,o)=>d.toLocaleDateString('en-GB',o),long={day:'numeric',month:'long',year:'numeric'},short={day:'numeric',month:'short'};
+const local=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const total=()=>Math.min(1000,extra.reduce((m,g)=>Math.max(m,g.n),BASE)),left=()=>1000-total();
+const rec=n=>{const e=extra.find(g=>g.n===n);return e?[e.date,e.vs,e.comp]:KNOWN[n]};
+const yearOf=n=>{if(n>BASE)return +(rec(n)?.[0]||'').slice(0,4)||null;let c=0;for(const y in YEARS){c+=YEARS[y];if(n<=c)return +y}};
+
+// The net: 40 x 25, filled from the bottom left to the top right
+let net='';for(let i=0;i<=40;i++)net+=`M${10+i*10} 10V260`;for(let i=0;i<=25;i++)net+=`M10 ${10+i*10}H410`;
+$('goal').innerHTML=`<rect x="8" y="8" width="404" height="258" style="fill:var(--net)"/><path d="${net}" stroke="#fff" stroke-opacity=".16" stroke-width=".7"/><g id="balls">${Array.from({length:1000},(_,i)=>`<circle cx="${15+i%40*10}" cy="${255-Math.floor(i/40)*10}" r="3.5"/>`).join('')}</g><path d="M5 266V5H415V266" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M8.2 266V8.2H411.8V266" fill="none" stroke="#2a0509" stroke-opacity=".25" stroke-width="1.6"/>`;
+const balls=[...$('balls').children];
+const paint=()=>{const t=total(),y=sel&&sel<=t?yearOf(sel):null;balls.forEach((c,i)=>{const n=i+1,on=n<=t,me=n===sel;
+ c.setAttribute('fill',me&&on?'#ffdf1b':on?'#fff':'transparent');c.setAttribute('stroke',on?'none':'#ffdf1b');c.setAttribute('stroke-width',me?2.4:1.3);c.setAttribute('r',me?4.9:on?3.5:3.2);c.setAttribute('opacity',y&&on&&!me&&yearOf(n)!==y?.28:1)})};
+const pick=n=>{sel=n;paint();if(!n){$('info').textContent='Each ball is one goal. The yellow rings in the top corner are the ones still missing.';return}
+ $('num').value=n;const r=rec(n),y=yearOf(n),N=n.toLocaleString('en-GB');
+ $('info').textContent=n>total()?`Goal ${N} is still to come${n===1000?'. This is the one.':'.'}`:r?`Goal ${N}: against ${r[1]}, ${f(D(r[0]),long)}${r[2]?', '+r[2]:''}.`:`Goal ${N} came in ${y}, one of ${YEARS[y]} he scored that year.`};
+$('num').oninput=e=>pick(+e.target.value);
+const touch=e=>{const b=$('goal').getBoundingClientRect(),k=420/b.width,x=Math.floor(((e.clientX-b.left)*k-10)/10),y=24-Math.floor(((e.clientY-b.top)*k-10)/10);if(x>=0&&x<40&&y>=0&&y<25)pick(y*40+x+1)};
+$('goal').onpointerdown=touch;$('goal').onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)touch(e)};$('goal').onpointerleave=e=>{if(e.pointerType==='mouse')pick(null)};
+$('chips').innerHTML='<button data-n="0">Show all</button>'+[1,100,200,300,400,500,600,700,800,900,1000].map(n=>`<button data-n="${n}">${n.toLocaleString('en-GB')}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.n||null)};
+
+const list=()=>fixtures.map(m=>({...m,t:+D(m.at||m.day)})).filter(m=>Number.isFinite(m.t)&&(m.at?m.t+8100000>Date.now():local(D(m.day))>=local(new Date()))).sort((a,b)=>a.t-b.t);
+let key='';
+const tick=()=>{const all=list(),m=all[0];const k=all.map(x=>x.t+x.vs).join()+left();if(k!==key){key=k;drawFix(all)}
+ if(!left()){$('next').innerHTML='';return}
+ if(!m){$('next').textContent='No match scheduled yet.';return}
+ const s=Math.floor((m.t-Date.now())/1000),head=`<p>Next chance: <b>${m.tbc?'':'Al Nassr v '}${esc(m.vs)}</b><br>${f(new Date(m.t),{weekday:'long',...short})}${m.at?', '+new Date(m.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+' your time':', kick-off time to be confirmed'}</p>`;
+ $('next').innerHTML=head+(!m.at?'':s<=0?'<div class="n clock">Match on now</div>':'<div class="n clock">'+[[s/86400,'days'],[s/3600%24,'hours'],[s/60%60,'min'],[s%60,'sec']].map(([v,u])=>`<span>${Math.floor(v)}<small>${u}</small></span>`).join('')+'</div>')};
+const drawFix=all=>{$('fl').innerHTML=all.slice(0,6).map(m=>`<li><span class="n">${f(new Date(m.t),short)}</span><span>${esc(m.vs)}<small>${esc(m.comp)}</small></span><small>${m.at?new Date(m.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'Time TBC'}</small></li>`).join('')||'<li>No matches listed.</li>'};
+
+const eta=()=>{const p=+$('pace').value,n=left();$('pv').textContent=p.toFixed(1);
+ if(!n){$('eta').textContent='It’s done';$('etatext').textContent='Goal 1,000 is in the net.';return}
+ const days=Math.round(n/p*30.44);$('eta').textContent=f(new Date(Date.now()+days*864e5),long);
+ $('etatext').textContent=`About ${days} days away at this pace. At his career rate of 0.73 goals a game, ${n} more ${n===1?'takes':'take'} around ${Math.ceil(n/.73)} matches.`};
+$('pace').oninput=eta;$('presets').innerHTML=[['2026 pace',2.9],['2025 pace',3.4],['2023 pace',4.5]].map(([a,v])=>`<button data-v="${v}">${a}</button>`).join('');
+$('presets').onclick=e=>{const b=e.target.closest('button');if(b){$('pace').value=b.dataset.v;eta()}};
+const mine=()=>{if(!guess)return;const d=Math.round((D(guess)-D(local(new Date())))/864e5);$('mine').textContent=f(D(guess),long);$('minetext').textContent=!left()?'Goal 1,000 is in. How close were you?':d>0?`${d} day${d>1?'s':''} to go until your date.`:d===0?'Your date is today.':'Your date has passed. Pick a new one?'};
+
+const draw=()=>{const t=total(),n=left();$('left').textContent=n||'1,000';if(!n)$('left').style.fontSize='clamp(110px,17vw,170px)';else $('left').style.fontSize='';
+ $('word').textContent=!n?'goals. He did it.':n===1?'goal to go':'goals to go';$('sofar').textContent=`${t.toLocaleString('en-GB')} scored for club and country`;
+ paint();for(let i=shown;i<t;i++)balls[i].classList.add('new');for(let i=t;i<1000;i++)balls[i].classList.remove('new');shown=t;
+ const ys={...YEARS};for(const g of extra){const y=+String(g.date).slice(0,4);if(y)ys[y]=(ys[y]||0)+1}
+ const ks=Object.keys(ys),mx=Math.max(...Object.values(ys));$('yrs').innerHTML=ks.map((y,i)=>`<div class="${i===ks.length-1?'now k':ys[y]===mx?'k':''}" title="${y}: ${ys[y]} goals"><b>${ys[y]}</b><i style="height:${ys[y]/mx*85}%"></i></div>`).join('');$('ylast').textContent=ks.at(-1);
+ $('tm').innerHTML=TEAMS.map(([a,v])=>[a,a==='Al Nassr'?v+t-BASE:v]).sort((a,b)=>b[1]-a[1]).map(([a,v])=>`<span>${a}</span><div><i style="width:${v/450*70}%"></i><span class="n">${v}</span></div>`).join('');
+ $('gl').innerHTML=Array.from({length:6},(_,i)=>t-i).map(k=>{const r=rec(k);return r?`<li><span class="n">${k.toLocaleString('en-GB')}</span><span>${esc(r[1])}<small>${esc(r[2])}</small></span><small>${f(D(r[0]),short)}</small></li>`:''}).join('');
+ eta();mine();tick()};
+
+$('gf').onsubmit=e=>{e.preventDefault();guess=$('guess').value;mine();try{localStorage.setItem('guess',guess)}catch(x){}};
+try{guess=localStorage.getItem('guess')||''}catch(e){}
+if(guess)$('guess').value=guess;
+draw();setInterval(tick,1000);
+const load=async()=>{
+ const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()};
+ try{const d=await get('data.json');
+  extra=d.goals.filter(g=>Number.isInteger(g.n)&&g.n>BASE&&g.n<=1000&&!isNaN(D(String(g.date||'')))).sort((a,b)=>a.n-b.n);
+  fixtures=d.fixtures.filter(m=>typeof(m.at||m.day)==='string');draw();
+ }catch(e){$('chk').textContent='The latest count couldn’t be loaded. Refresh to try again.';return}
+ try{const c=new Date((await get('status.json')).checked);if(!isNaN(c))$('chk').textContent='Last checked '+f(c,short)+', '+c.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}catch(e){}
+};
+load();setInterval(load,3e5);
+}
+</script>
+</body></html>
