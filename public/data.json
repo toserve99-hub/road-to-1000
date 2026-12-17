@@ -17,10 +17,34 @@
       "until": "2026-12-21T06:00:00Z"
     },
     {
-      "day": "2026-12-27",
+      "at": "2026-12-27T16:00:00.000Z",
       "vs": "Al Wasl",
-      "comp": "AFC Champions League Elite",
-      "manual": true
+      "comp": "AFC Champions League Elite"
+    },
+    {
+      "at": "2027-01-01T16:30:00.000Z",
+      "vs": "Al Hilal",
+      "comp": "Saudi Pro League"
+    },
+    {
+      "at": "2027-01-07T16:30:00.000Z",
+      "vs": "Al Fateh",
+      "comp": "Saudi Pro League"
+    },
+    {
+      "at": "2027-01-11T17:00:00.000Z",
+      "vs": "Al Kholood",
+      "comp": "Saudi King's Cup"
+    },
+    {
+      "at": "2027-01-15T15:05:00.000Z",
+      "vs": "Al Riyadh",
+      "comp": "Saudi Pro League"
+    },
+    {
+      "at": "2027-01-21T16:30:00.000Z",
+      "vs": "Al Ettifaq",
+      "comp": "Saudi Pro League"
     }
   ]
 }
