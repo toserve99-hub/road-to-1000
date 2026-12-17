@@ -32,6 +32,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Put files in their folders
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p public scripts
+          if [ -f index.html ]; then git mv -f index.html public/index.html; fi
+          if [ -f data.json ]; then git mv -f data.json public/data.json; fi
+          if [ -f update.mjs ]; then git mv -f update.mjs scripts/update.mjs; fi
+          if [ -f download ]; then git mv -f download .gitignore; fi
+          if [ -f site.yml ]; then git rm -q site.yml; fi
+          git diff --cached --quiet && exit 0
+          git commit -m "Put files in their folders"
+          git push
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -46,8 +59,6 @@ jobs:
         run: |
           git add public/data.json
           git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update goals and matches"
           git push
       - uses: actions/configure-pages@v5
